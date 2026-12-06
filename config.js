@@ -1,3 +1,3 @@
-// Default multiplayer server for the GitHub Pages copy. Players can also paste a link on the
-// join screen, or you can share https://<you>.github.io/<repo>/?server=https://xxxx.trycloudflare.com
-window.AIW = { static: true, server: "" };
+// Marks this as the GitHub Pages copy. The server link itself is in server.json,
+// which start.bat updates every time the tunnel gets a new link.
+window.AIW = { static: true };

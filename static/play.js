@@ -12,10 +12,19 @@ const CHAR = {
 };
 let META, WORLD, SCENES = {}, PLACES = {};
 // Where the multiplayer server is. Served by mp_server.py itself: same origin. On GitHub Pages:
-// ?server=... in the link, else the last one typed on the join screen, else config.js.
+// ?server=... in the link, else server.json (start.bat updates it with every new tunnel link),
+// else the last one typed on the join screen.
 const CFG = window.AIW || {}, QS = new URLSearchParams(location.search);
 const normServer = s => { s = String(s || '').trim().replace(/\/+$/, ''); return !s ? '' : /^https?:\/\//i.test(s) ? s : 'https://' + s; };
-let SERVER = CFG.static ? normServer(QS.get('server') || store('aiwOnline:server') || CFG.server) : location.origin;
+let SERVER = CFG.static ? normServer(QS.get('server')) : location.origin;
+async function findServer() {
+  if (!CFG.static || QS.get('server')) return SERVER;
+  try {
+    const j = await fetch('server.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json());
+    if (j.server) return normServer(j.server);
+  } catch (e) { }
+  return SERVER || normServer(store('aiwOnline:server'));
+}
 const api = p => SERVER + p;                               // API/websocket/voice URLs
 const rel = p => String(p).replace(/^\/+/, '');           // static files: relative to the page
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -237,13 +246,14 @@ function applyState(m) {
   if (a.map !== m.map) { a.x = m.x; a.setScale(m.map === curMap ? (mapInfo.scale || 1) : 1); }
   Object.assign(a, { map: m.map, tx: m.x, ty: m.y, dir: m.dir, mode: m.mode });
 }
+let retries = 0;
 function connect(name, char) {
   ws = new WebSocket(api('/ws').replace(/^http/, 'ws'));
   ws.onopen = () => ws.send(JSON.stringify({ t: 'join', name, char, map: curMap, x: mapInfo.spawn + (Math.random() - .5) * 600 }));
   ws.onmessage = ev => {
     const m = JSON.parse(ev.data);
     if (m.t === 'welcome') {
-      myId = m.id; for (const p of m.players) addPlayer(p);
+      retries = 0; myId = m.id; for (const p of m.players) addPlayer(p);
       me = addPlayer({ id: myId, name, char, map: curMap, x: mapInfo.spawn + (Math.random() - .5) * 600 });
       me.tag.querySelector('.nm').style.background = '#ff6fb5';
       $('who').textContent = `${name} · ${CHAR[char].name}`; sendState(true);
@@ -254,9 +264,11 @@ function connect(name, char) {
     else if (m.t === 'say') players[m.id]?.say(m.text, m.audio);
   };
   ws.onclose = () => {
-    $('who').textContent = 'Disconnected - reconnecting…';
+    $('who').textContent = me ? 'Disconnected - reconnecting…' : 'Waiting for the server to come online…';
     for (const id of Object.keys(players)) { players[id].remove(); delete players[id]; }
-    me = null; setTimeout(() => connect(name, char), 2000);
+    me = null; retries++;
+    // the server may have restarted with a new tunnel link: look it up again before retrying
+    setTimeout(async () => { SERVER = await findServer(); connect(name, char); }, Math.min(10000, 2000 * retries));
   };
 }
 
@@ -274,7 +286,10 @@ function connect(name, char) {
   await setMap(maps[0]);
   let pick = store('aiwOnline:char') || 'wubbzy';
   $('name').value = store('aiwOnline:name') || '';
-  if (CFG.static) { $('serverRow').style.display = ''; $('server').value = SERVER; }
+  if (CFG.static) {      // only ask for a link when the site doesn't know one yet
+    SERVER = await findServer();
+    if (!SERVER) $('serverRow').style.display = '';
+  }
   $('chars').innerHTML = Object.entries(CHAR).map(([id, c]) =>
     `<button data-c="${id}" class="${id === pick ? 'on' : ''}"><img src="static/assets/${id}/m0.svg" alt="">${c.name}</button>`).join('');
   for (const b of $('chars').querySelectorAll('button')) b.onclick = () => {
@@ -282,9 +297,9 @@ function connect(name, char) {
   };
   $('go').onclick = () => {
     const name = ($('name').value.trim() || 'Player').slice(0, 32);
-    if (CFG.static) {
+    if (CFG.static && $('serverRow').style.display === '') {
       SERVER = normServer($('server').value);
-      if (!SERVER) { $('server').focus(); $('server').placeholder = 'Paste the server link first'; return; }
+      if (!SERVER) { $('server').focus(); $('server').placeholder = 'The game server is offline. Paste a server link, or try later'; return; }
       store('aiwOnline:server', SERVER);
     }
     store('aiwOnline:name', name); store('aiwOnline:char', pick);

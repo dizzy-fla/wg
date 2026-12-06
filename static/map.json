@@ -1,0 +1,110 @@
+{
+ "start": "main_street",
+ "maps": {
+  "main_street": {
+   "name": "Main Street",
+   "svg": "static/backgrounds/main_street.svg",
+   "width": 5442,
+   "sky": "#fcfcfc",
+   "scale": 0.3268,
+   "spawn": 2706,
+   "left": {
+    "to": "treehouse"
+   },
+   "right": {
+    "to": "park"
+   },
+   "doors": [
+    {
+     "x": 2907,
+     "to": "waldens_study",
+     "at": 260,
+     "label": "Walden's House",
+     "h": 200
+    }
+   ]
+  },
+  "treehouse": {
+   "name": "Wubbzy's Treehouse",
+   "svg": "static/backgrounds/treehouse.svg",
+   "width": 2171,
+   "sky": "#fafafa",
+   "scale": 0.1552,
+   "spawn": 893,
+   "left": null,
+   "right": {
+    "to": "main_street"
+   },
+   "doors": [
+    {
+     "x": 1070,
+     "to": "wubbzys_room",
+     "at": 2130,
+     "label": "Wubbzy's Treehouse",
+     "h": 150
+    }
+   ]
+  },
+  "wubbzys_room": {
+   "name": "Wubbzy's Bedroom",
+   "svg": "static/backgrounds/wubbzys_room.svg",
+   "width": 2386,
+   "sky": "#ffffff",
+   "scale": 0.6448,
+   "spawn": 1233,
+   "left": null,
+   "right": null,
+   "doors": [
+    {
+     "x": 2130,
+     "to": "treehouse",
+     "at": 1070,
+     "label": "Go outside",
+     "h": 25
+    }
+   ]
+  },
+  "waldens_study": {
+   "name": "Walden's Living Room",
+   "svg": "static/backgrounds/waldens_study.svg",
+   "width": 2115,
+   "sky": "#ffffff",
+   "scale": 0.5937,
+   "spawn": 790,
+   "left": {
+    "to": "main_street",
+    "at": 2907
+   },
+   "right": null,
+   "doors": []
+  },
+  "park": {
+   "name": "Wuzzleburg Park",
+   "svg": "static/backgrounds/park.svg",
+   "width": 1615,
+   "sky": "#ffffff",
+   "scale": 0.166,
+   "spawn": 589,
+   "left": {
+    "to": "main_street"
+   },
+   "right": {
+    "to": "aviary"
+   },
+   "doors": []
+  },
+  "aviary": {
+   "name": "Widget's Workshop",
+   "svg": "static/backgrounds/aviary.svg",
+   "width": 3683,
+   "sky": "#ffffff",
+   "scale": 0.1143,
+   "spawn": 1437,
+   "left": {
+    "to": "park"
+   },
+   "right": null,
+   "doors": []
+  }
+ }
+}

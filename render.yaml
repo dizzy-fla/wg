@@ -1,0 +1,14 @@
+# Render Blueprint: on render.com choose New > Blueprint and pick this repo.
+services:
+  - type: web
+    name: wuzzleburg-roleplay
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # one worker on purpose: all players live in this one process's memory
+    startCommand: gunicorn --worker-class gthread --workers 1 --threads 64 --timeout 0 --graceful-timeout 5 --bind 0.0.0.0:$PORT server:app
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7

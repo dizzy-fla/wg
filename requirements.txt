@@ -1,0 +1,4 @@
+flask>=3.0
+flask-sock>=0.7
+gTTS>=2.5
+gunicorn>=22.0

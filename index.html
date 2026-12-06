@@ -1,30 +1,75 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>AI Wubbzy Online</title>
-<link rel="stylesheet" href="static/style.css?v=6beba959"><link rel="stylesheet" href="static/play.css?v=ceac982c">
-</head><body class="play">
-<div id="stage" class="pstage"><div id="world" class="world"><div id="sky" class="sky"></div><div id="layers"></div></div></div>
-<div id="hud">
-  <div id="who" class="pill"></div>
-  <select id="mapSel" class="pill" title="Switch map"></select>
-</div>
-<form id="chat" autocomplete="off"><input id="msg" maxlength="150" placeholder="Type to talk… (Enter)"><button>Say</button></form>
+<title>Wuzzleburg Roleplay</title>
+<meta name="description" content="Hang out in Wuzzleburg with friends: walk around, talk, emote and roleplay.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/play.css?v=2b326251">
+</head><body>
+<div id="stage"><div id="world"><div id="sky"></div><div id="layers"></div></div></div>
+<div id="fade"></div>
+
+<header id="top">
+  <div class="tl">
+    <div class="brand">Wuzzleburg <span>Roleplay</span></div>
+    <div id="loc" class="chip">📍 <b>Main Street</b></div>
+  </div>
+  <div class="tr">
+    <button id="bPlayers" class="ibtn" title="Who's online">👥 <b id="count">1</b></button>
+    <button id="bLog" class="ibtn" title="Chat log">💬<i id="unread"></i></button>
+    <button id="bMute" class="ibtn" title="Mute voices">🔊</button>
+    <button id="bSet" class="ibtn" title="Settings">⚙️</button>
+  </div>
+</header>
+<div id="net" class="chip warn"></div>
+
+<aside id="side">
+  <div class="tabs"><button data-tab="log" class="on">💬 Chat log</button><button data-tab="players">👥 Players</button><button id="sideX" class="x" title="Close">✕</button></div>
+  <ol id="log" class="pane on"></ol>
+  <ul id="plist" class="pane"></ul>
+</aside>
+
+<div id="feed"></div>
+<div id="door" class="chip"></div>
+
+<form id="chat" autocomplete="off">
+  <button type="button" id="bEmo" title="Emotes">😀</button>
+  <input id="msg" maxlength="150" placeholder="Say something… (Enter)  ·  /me for actions">
+  <button id="bSay">Say</button>
+  <div id="emotes"></div>
+</form>
+
 <div id="touch">
   <div class="tl"><button data-k="left">◀</button><button data-k="right">▶</button></div>
-  <div class="tr"><button data-k="run" class="small">RUN</button><button data-k="jump">⤒</button></div>
+  <div class="tr"><button data-k="enter" id="tEnter" class="small">ENTER</button><button data-k="run" class="small">RUN</button><button data-k="jump">⤒</button></div>
 </div>
-<div id="join">
-  <div class="jcard">
-    <h1>AI Wubbzy <span>Online</span></h1>
-    <input id="name" maxlength="32" placeholder="Your name (max 32)">
-    <div id="serverRow" style="display:none"><input id="server" placeholder="Server link (https://....trycloudflare.com)" autocomplete="off" spellcheck="false"></div>
-    <div id="chars"></div>
-    <button id="go">Play!</button>
-    <p class="hint">A/D or ←/→ to move · hold Shift to run · Space to jump · Enter to talk</p>
+
+<div id="card" class="pop"></div>
+
+<div id="settings" class="modal"><div class="mcard">
+  <h2>Settings</h2>
+  <label>Name tag color</label><div class="swatches" data-for="set"></div>
+  <label for="setBio">Status</label><input id="setBio" maxlength="80" placeholder="What are you up to?">
+  <label class="row"><input type="checkbox" id="setMute"> Mute other players' voices</label>
+  <p class="hint">To change your name or character, rejoin.</p>
+  <div class="btns"><button id="setRejoin" class="ghost">Rejoin</button><button id="setOk" class="go">Done</button></div>
+</div></div>
+
+<div id="join" class="modal open"><div class="mcard jcard">
+  <h1>Wuzzleburg <span>Roleplay</span></h1>
+  <p class="tagline">Hang out in Wuzzleburg with friends. Walk around, talk, emote and roleplay!</p>
+  <div class="two">
+    <div><label for="name">Name</label><input id="name" maxlength="24" placeholder="Your name"></div>
+    <div><label for="bio">Status <small>(optional)</small></label><input id="bio" maxlength="80" placeholder="e.g. looking for Widget"></div>
   </div>
-</div>
-<script src="static/scenery.js?v=ffa4d8b2"></script>
-<script src="config.js?v=b6b4769e"></script>
-<script src="static/play.js?v=5dcdbbef"></script>
+  <label>Name tag color</label><div class="swatches" data-for="join"></div>
+  <label>Character</label><div id="chars"></div>
+  <button id="go" class="go big">Play!</button>
+  <p id="status" class="status">Checking the server…</p>
+  <p class="hint">A/D or ←/→ move · Shift run · Space jump · W/↑ use doors · Enter talk · /me for actions</p>
+</div></div>
+
+<script src="config.js?v=b909302a"></script>
+<script src="static/play.js?v=ee3f2cce"></script>
 </body></html>

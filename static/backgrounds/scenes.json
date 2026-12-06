@@ -1,0 +1,57 @@
+{
+ "treehouse": {
+  "svg": "/static/backgrounds/treehouse.svg",
+  "width": 2171,
+  "sky": "#fafafa",
+  "char_scale": 0.1552,
+  "entry_x": 185,
+  "spot_x": 893,
+  "door": "wubbzys_house"
+ },
+ "wubbzys_room": {
+  "svg": "/static/backgrounds/wubbzys_room.svg",
+  "width": 2386,
+  "sky": "#ffffff",
+  "char_scale": 0.6448,
+  "entry_x": 2098,
+  "spot_x": 1233,
+  "door": "treehouse",
+  "door_at": 1069
+ },
+ "waldens_study": {
+  "svg": "/static/backgrounds/waldens_study.svg",
+  "width": 2115,
+  "sky": "#ffffff",
+  "char_scale": 0.5937,
+  "entry_x": 85,
+  "spot_x": 790,
+  "door": "waldens_house"
+ },
+ "main_street": {
+  "svg": "/static/backgrounds/main_street.svg",
+  "width": 5442,
+  "sky": "#fcfcfc",
+  "char_scale": 0.3268,
+  "entry_x": 55,
+  "spot_x": 2706,
+  "door": "town_square"
+ },
+ "aviary": {
+  "svg": "/static/backgrounds/aviary.svg",
+  "width": 3683,
+  "sky": "#ffffff",
+  "char_scale": 0.1143,
+  "entry_x": 72,
+  "spot_x": 1437,
+  "door": "workshop"
+ },
+ "park": {
+  "svg": "/static/backgrounds/park.svg",
+  "width": 1615,
+  "sky": "#ffffff",
+  "char_scale": 0.166,
+  "entry_x": 17,
+  "spot_x": 589,
+  "door": "pond"
+ }
+}

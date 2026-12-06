@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>AI Wubbzy Online</title>
+<link rel="stylesheet" href="static/style.css"><link rel="stylesheet" href="static/play.css">
+</head><body class="play">
+<div id="stage" class="pstage"><div id="world" class="world"><div id="sky" class="sky"></div><div id="layers"></div></div></div>
+<div id="hud">
+  <div id="who" class="pill"></div>
+  <select id="mapSel" class="pill" title="Switch map"></select>
+</div>
+<form id="chat" autocomplete="off"><input id="msg" maxlength="150" placeholder="Type to talk… (Enter)"><button>Say</button></form>
+<div id="touch">
+  <div class="tl"><button data-k="left">◀</button><button data-k="right">▶</button></div>
+  <div class="tr"><button data-k="run" class="small">RUN</button><button data-k="jump">⤒</button></div>
+</div>
+<div id="join">
+  <div class="jcard">
+    <h1>AI Wubbzy <span>Online</span></h1>
+    <input id="name" maxlength="32" placeholder="Your name (max 32)">
+    <div id="serverRow" style="display:none"><input id="server" placeholder="Server link (https://....trycloudflare.com)" autocomplete="off" spellcheck="false"></div>
+    <div id="chars"></div>
+    <button id="go">Play!</button>
+    <p class="hint">A/D or ←/→ to move · hold Shift to run · Space to jump · Enter to talk</p>
+  </div>
+</div>
+<script src="static/scenery.js"></script>
+<script src="config.js"></script>
+<script src="static/play.js"></script>
+</body></html>

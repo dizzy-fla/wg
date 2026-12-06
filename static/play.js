@@ -153,7 +153,8 @@ async function setMap(id) {
     d.firstElementChild.style.left = L.x0 + 'px'; layersEl.appendChild(d); layerEls.push({ el: d, f: L.f });
   }
   const top = layerEls[layerEls.length - 1].el; top.appendChild(actorsLayer); top.appendChild(tagsLayer);
-  for (const a of Object.values(players)) a.setScale(a.map === id ? (mapInfo.scale || 1) : a.s);
+  // "me" is moving to this map too (me.map is only updated after setMap returns), so size it for the new map
+  for (const a of Object.values(players)) a.setScale(a === me || a.map === id ? (mapInfo.scale || 1) : a.s);
   $('mapSel').value = id;
 }
 const cam = { x: 800, y: 450, z: 1 };
